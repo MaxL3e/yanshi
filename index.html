@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>职业赋能专题主页</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap");
+
+      :root {
+        color-scheme: light;
+        --bg: #f5f6f8;
+        --card: #ffffff;
+        --ink: #1f2328;
+        --muted: #6c7178;
+        --line: #e2e5ea;
+        --primary: #1c74d9;
+        --primary-dark: #165caf;
+        --accent: #f2574b;
+        --success: #37a569;
+        --neutral: #9aa1a8;
+        --shadow: 0 16px 34px rgba(25, 33, 46, 0.08);
+        --radius-lg: 18px;
+        --radius-md: 12px;
+        --radius-sm: 8px;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        min-height: 100vh;
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+        color: var(--ink);
+        background: linear-gradient(180deg, #f8fafc 0%, #f2f4f8 100%);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font-family: inherit;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+      }
+
+      .page {
+        width: min(94vw, 420px);
+        margin: 16px auto 60px;
+      }
+
+      .top-bar {
+        display: grid;
+        grid-template-columns: 36px 1fr 36px;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        background: var(--card);
+        box-shadow: var(--shadow);
+        position: sticky;
+        top: 10px;
+        z-index: 10;
+      }
+
+      .top-bar .title {
+        text-align: center;
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+
+      .icon-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: #f0f2f5;
+        color: var(--muted);
+        display: grid;
+        place-items: center;
+        font-size: 1rem;
+      }
+
+      .hero {
+        margin-top: 20px;
+        background: var(--card);
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--line);
+        padding: 18px 18px 22px;
+        box-shadow: var(--shadow);
+      }
+
+      .hero-title {
+        font-size: 0.95rem;
+        color: var(--muted);
+        margin-bottom: 16px;
+      }
+
+      .banner {
+        border: 1px dashed #b9c2cf;
+        border-radius: var(--radius-md);
+        height: 140px;
+        display: grid;
+        place-items: center;
+        color: #5d6672;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        background: linear-gradient(135deg, #f3f5f9, #eef2f6);
+      }
+
+      .section-title {
+        margin-bottom: 14px;
+      }
+
+      .section-title h2 {
+        font-family: "Noto Serif SC", serif;
+        font-size: 1.2rem;
+        margin-bottom: 4px;
+      }
+
+      .section-title p {
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+
+      .matrix,
+      .recruit,
+      .province,
+      .data {
+        margin-top: 22px;
+        background: var(--card);
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--line);
+        padding: 18px;
+        box-shadow: var(--shadow);
+      }
+
+      .matrix-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .matrix-item {
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        padding: 12px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background: #fbfbfd;
+      }
+
+      .matrix-item h3 {
+        font-size: 0.95rem;
+        margin-bottom: 4px;
+      }
+
+      .matrix-item p {
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+
+      .arrow-btn {
+        width: 44px;
+        height: 28px;
+        border-radius: 6px;
+        background: var(--primary);
+        color: #fff;
+        font-size: 1rem;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 8px 16px rgba(28, 116, 217, 0.2);
+      }
+
+      .matrix-footer {
+        margin-top: 12px;
+        font-size: 0.7rem;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      .card-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .job-card {
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        padding: 12px;
+        background: #fbfcff;
+        display: grid;
+        gap: 10px;
+      }
+
+      .kv {
+        border-radius: var(--radius-sm);
+        border: 1px solid #d7dbe2;
+        background: #f0f2f6;
+        color: #8a919b;
+        height: 90px;
+        display: grid;
+        place-items: center;
+        font-size: 0.75rem;
+      }
+
+      .card-tags {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .tag {
+        font-size: 0.7rem;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: #eef2f7;
+        color: #4b5563;
+      }
+
+      .tag.urgent {
+        background: rgba(242, 87, 75, 0.15);
+        color: var(--accent);
+      }
+
+      .tag.success {
+        background: rgba(55, 165, 105, 0.15);
+        color: var(--success);
+      }
+
+      .tag.neutral {
+        background: rgba(154, 161, 168, 0.2);
+        color: var(--neutral);
+      }
+
+      .job-card h3 {
+        font-size: 0.95rem;
+      }
+
+      .job-card p {
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+
+      .card-link {
+        text-align: right;
+        font-size: 0.75rem;
+        color: var(--primary);
+      }
+
+      .more-row {
+        display: flex;
+        justify-content: center;
+        margin-top: 12px;
+      }
+
+      .ghost-btn {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 6px 20px;
+        font-size: 0.78rem;
+        color: var(--muted);
+        background: #fafbfc;
+      }
+
+      .ghost-btn.small {
+        padding: 6px 16px;
+        font-size: 0.75rem;
+      }
+
+      .city-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .city-card {
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        padding: 16px 12px;
+        background: #fbfbfd;
+        font-size: 0.9rem;
+        color: var(--ink);
+      }
+
+      .dots {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        margin-top: 12px;
+      }
+
+      .dot {
+        width: 18px;
+        height: 3px;
+        border-radius: 999px;
+        background: #e1e4e9;
+      }
+
+      .dot.active {
+        background: #9aa5b1;
+      }
+
+      .data-card {
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        padding: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        background: #fbfbfd;
+      }
+
+      .data-card h3 {
+        font-size: 0.95rem;
+        margin-bottom: 6px;
+      }
+
+      .data-card p {
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+
+      .float-nav {
+        position: fixed;
+        right: 8px;
+        top: 55%;
+        transform: translateY(-50%);
+        display: grid;
+        gap: 6px;
+        z-index: 20;
+      }
+
+      .float-btn {
+        border: 1px solid var(--line);
+        border-radius: var(--radius-sm);
+        padding: 6px 8px;
+        font-size: 0.68rem;
+        background: #ffffff;
+        color: var(--muted);
+        text-align: center;
+        box-shadow: 0 8px 18px rgba(25, 33, 46, 0.08);
+      }
+
+      @media (max-width: 520px) {
+        .city-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (min-width: 720px) {
+        .page {
+          width: min(92vw, 720px);
+          margin: 24px auto 80px;
+        }
+
+        .top-bar {
+          position: sticky;
+          top: 16px;
+        }
+
+        .float-nav {
+          right: 18px;
+          top: 40%;
+          gap: 8px;
+        }
+
+        .float-btn {
+          padding: 6px 10px;
+          font-size: 0.72rem;
+        }
+      }
+
+      @media (min-width: 900px) {
+        .page {
+          width: min(980px, 92vw);
+        }
+
+        .card-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .city-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="top-bar">
+        <button class="icon-btn" type="button" aria-label="返回">&#x2190;</button>
+        <div class="title">专题主页（核心入口聚合页）</div>
+        <button class="icon-btn" type="button" aria-label="分享">&#x2197;</button>
+      </header>
+
+      <main>
+        <section class="hero" id="top">
+          <p class="hero-title">“沈商融创 才智就业”中小企业面向退役军人专场招聘会</p>
+          <div class="banner">banner</div>
+        </section>
+
+        <section class="matrix" id="empower">
+          <div class="section-title">
+            <h2>职业赋能矩阵</h2>
+            <p>职业能力提升与咨询入口聚合</p>
+          </div>
+          <div class="matrix-list">
+            <div class="matrix-item">
+              <div>
+                <h3>精准职业测评</h3>
+                <p>生成职业能力画像</p>
+              </div>
+              <button class="arrow-btn" type="button" data-link="placeholder">→</button>
+            </div>
+            <div class="matrix-item">
+              <div>
+                <h3>“退役军人专属”AI简历优化</h3>
+                <p>军工经历转化简历亮点</p>
+              </div>
+              <button class="arrow-btn" type="button" data-link="placeholder">→</button>
+            </div>
+            <div class="matrix-item">
+              <div>
+                <h3>AI模拟面试官</h3>
+                <p>模拟面试场景提升表现</p>
+              </div>
+              <button class="arrow-btn" type="button" data-link="placeholder">→</button>
+            </div>
+            <div class="matrix-item">
+              <div>
+                <h3>专业心理咨询与支持</h3>
+                <p>心理测评与情绪支持</p>
+              </div>
+              <button class="arrow-btn" type="button" data-link="placeholder">→</button>
+            </div>
+            <div class="matrix-item">
+              <div>
+                <h3>线上系列课程培训</h3>
+                <p>线上教育资源整合</p>
+              </div>
+              <button class="arrow-btn" type="button" data-link="placeholder">→</button>
+            </div>
+          </div>
+          <div class="matrix-footer">沈阳市退役军人事务局 · 020-1234-7650</div>
+        </section>
+
+        <section class="recruit" id="recruit">
+          <div class="section-title">
+            <h2>招聘矩阵</h2>
+            <p>行业系列招聘会</p>
+          </div>
+          <div class="card-grid">
+            <article class="job-card">
+              <div class="kv">#KV图片#</div>
+              <div class="card-tags">
+                <span class="tag urgent">高频岗位</span>
+                <span class="tag">沈阳·制造</span>
+              </div>
+              <h3>“沈商融创”专场招聘会</h3>
+              <p>沈阳市就业服务中心联合举办，面向退役军人专场招聘会。</p>
+              <button class="card-link" type="button" data-link="placeholder">点击了解 &gt;</button>
+            </article>
+            <article class="job-card">
+              <div class="kv">#KV图片#</div>
+              <div class="card-tags">
+                <span class="tag success">岗位丰富</span>
+                <span class="tag">沈阳·服务</span>
+              </div>
+              <h3>“军创融合”企业专场</h3>
+              <p>中小企业集中展示岗位，精准匹配退役军人就业需求。</p>
+              <button class="card-link" type="button" data-link="placeholder">点击了解 &gt;</button>
+            </article>
+            <article class="job-card">
+              <div class="kv">#KV图片#</div>
+              <div class="card-tags">
+                <span class="tag urgent">急聘岗位</span>
+                <span class="tag">沈阳·物流</span>
+              </div>
+              <h3>“人才归巢”物流专场</h3>
+              <p>物流行业专场招聘，提供多类型岗位与职业培训资源。</p>
+              <button class="card-link" type="button" data-link="placeholder">点击了解 &gt;</button>
+            </article>
+            <article class="job-card">
+              <div class="kv">#KV图片#</div>
+              <div class="card-tags">
+                <span class="tag">企业对接</span>
+                <span class="tag">沈阳·科技</span>
+              </div>
+              <h3>“智企同行”科技专场</h3>
+              <p>高新技术企业对接专区，支持退役军人转型升级。</p>
+              <button class="card-link" type="button" data-link="placeholder">点击了解 &gt;</button>
+            </article>
+            <article class="job-card">
+              <div class="kv">#KV图片#</div>
+              <div class="card-tags">
+                <span class="tag urgent">紧缺岗位</span>
+                <span class="tag">沈阳·建筑</span>
+              </div>
+              <h3>“匠心筑梦”建筑专场</h3>
+              <p>建筑行业专业岗位合集，提供培训与资格认证指引。</p>
+              <button class="card-link" type="button" data-link="placeholder">点击了解 &gt;</button>
+            </article>
+            <article class="job-card">
+              <div class="kv">#KV图片#</div>
+              <div class="card-tags">
+                <span class="tag neutral">企业推荐</span>
+                <span class="tag">沈阳·综合</span>
+              </div>
+              <h3>“优企直通”综合专场</h3>
+              <p>优质企业集中展示，提供岗位咨询与政策支持。</p>
+              <button class="card-link" type="button" data-link="placeholder">点击了解 &gt;</button>
+            </article>
+          </div>
+          <div class="more-row">
+            <button class="ghost-btn" type="button" data-link="placeholder">查看更多 &gt;</button>
+          </div>
+        </section>
+
+        <section class="province" id="teams">
+          <div class="section-title">
+            <h2>省级团体岗位模块</h2>
+            <p>区域岗位专区</p>
+          </div>
+          <div class="city-grid">
+            <button class="city-card" type="button" data-link="placeholder">北京</button>
+            <button class="city-card" type="button" data-link="placeholder">天津</button>
+            <button class="city-card" type="button" data-link="placeholder">河北</button>
+            <button class="city-card" type="button" data-link="placeholder">辽宁</button>
+            <button class="city-card" type="button" data-link="placeholder">吉林</button>
+            <button class="city-card" type="button" data-link="placeholder">黑龙江</button>
+          </div>
+          <div class="dots" aria-hidden="true">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+        </section>
+
+        <section class="data" id="data">
+          <div class="section-title">
+            <h2>数据申报指引</h2>
+            <p>企业登录</p>
+          </div>
+          <div class="data-card">
+            <div>
+              <h3>每月按时完成就业数据填报</h3>
+              <p>查看详情、填写平台账号信息，截取填写规范。</p>
+            </div>
+            <button class="ghost-btn small" type="button" data-link="placeholder">去申报 &gt;</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <aside class="float-nav" aria-label="快捷入口">
+      <a class="float-btn" href="#empower">赋能AI</a>
+      <a class="float-btn" href="#recruit">招聘会</a>
+      <a class="float-btn" href="#teams">团队岗位</a>
+      <a class="float-btn" href="#data">企业申报</a>
+      <a class="float-btn" href="#top">返回顶部</a>
+    </aside>
+  </body>
+</html>
