@@ -320,6 +320,15 @@
         background: #fbfbfd;
       }
 
+      .data-card > div {
+        min-width: 0;
+      }
+
+      .data-card .ghost-btn {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
       .data-card h3 {
         font-size: 0.95rem;
         margin-bottom: 6px;
@@ -332,9 +341,10 @@
 
       .float-nav {
         position: fixed;
-        right: 8px;
-        top: 55%;
-        transform: translateY(-50%);
+        right: 12px;
+        bottom: 20px;
+        top: auto;
+        transform: none;
         display: grid;
         gap: 6px;
         z-index: 20;
@@ -369,8 +379,8 @@
         }
 
         .float-nav {
-          right: 18px;
-          top: 40%;
+          right: 20px;
+          bottom: 28px;
           gap: 8px;
         }
 
